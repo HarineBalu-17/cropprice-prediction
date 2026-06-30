@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoVista - Smarter Market Views</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 1. AUTHENTICATION OVERLAY SCREEN -->
+    <div id="auth-screen" class="auth-wrapper">
+        <div class="auth-card glass">
+            <div class="auth-logo">
+                <i class="fa-solid fa-leaf text-gold animate-bounce"></i>
+                <h2>EcoVista</h2>
+                <p>Smarter Market Views</p>
+            </div>
+            
+            <div class="auth-tabs">
+                <button id="tab-login-btn" class="auth-tab-btn active">Login</button>
+                <button id="tab-register-btn" class="auth-tab-btn">Register</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form active">
+                <div class="form-input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="login-username" placeholder="Username" required autocomplete="username">
+                </div>
+                <div class="form-input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="login-password" placeholder="Password" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-primary">Sign In <i class="fa-solid fa-right-to-bracket"></i></button>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form">
+                <div class="form-input-group">
+                    <i class="fa-solid fa-user-tag"></i>
+                    <input type="text" id="register-name" placeholder="Full Name" required autocomplete="name">
+                </div>
+                <div class="form-input-group">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" id="register-username" placeholder="Username" required autocomplete="username">
+                </div>
+                <div class="form-input-group">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" id="register-password" placeholder="Password" required autocomplete="new-password">
+                </div>
+                <button type="submit" class="btn-primary">Register Farmer <i class="fa-solid fa-user-plus"></i></button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 2. MAIN APP CONTAINER -->
+    <div id="app-container" class="app-wrapper hidden">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-leaf text-gold"></i>
+                <span>EcoVista</span>
+            </div>
+
+            <div class="user-profile">
+                <div class="avatar">
+                    <i class="fa-solid fa-user-cowboy"></i>
+                </div>
+                <div class="user-info">
+                    <h4 id="user-display-name">Farmer Name</h4>
+                    <span class="user-role">Premium Farmer</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-menu">
+                <ul>
+                    <li class="menu-item active" data-target="overview">
+                        <i class="fa-solid fa-chart-line"></i> <span>Overview</span>
+                    </li>
+                    <li class="menu-item" data-target="predictor">
+                        <i class="fa-solid fa-arrow-trend-up"></i> <span>Price Predictor</span>
+                    </li>
+                    <li class="menu-item" data-target="advisor">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> <span>Smart Advisor</span>
+                    </li>
+                    <li class="menu-item" data-target="planner">
+                        <i class="fa-solid fa-chart-pie"></i> <span>Diversification</span>
+                    </li>
+                    <li class="menu-item" data-target="history">
+                        <i class="fa-solid fa-clock-rotate-left"></i> <span>History Log</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="btn-logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="content-area">
+            <!-- HEADER -->
+            <header class="content-header">
+                <div class="header-title">
+                    <h1 id="panel-title">Overview Dashboard</h1>
+                    <p id="panel-subtitle">Welcome back, get your live agri insights</p>
+                </div>
+                <div class="header-actions">
+                    <span id="live-time" class="badge-time"><i class="fa-solid fa-calendar-day"></i> Loading...</span>
+                </div>
+            </header>
+
+            <!-- PANELS -->
+            <div class="panel-container">
+                
+                <!-- OVERVIEW PANEL -->
+                <section id="overview-panel" class="app-panel active">
+                    <div class="metrics-grid">
+                        <div class="metric-card glass card-hover animate-fade-in">
+                            <div class="card-icon bg-green"><i class="fa-solid fa-wheat-awn"></i></div>
+                            <div class="metric-info">
+                                <h3>Active Crop</h3>
+                                <p class="metric-val">Rice / Wheat</p>
+                            </div>
+                        </div>
+                        <div class="metric-card glass card-hover animate-fade-in delay-1">
+                            <div class="card-icon bg-blue"><i class="fa-solid fa-location-dot"></i></div>
+                            <div class="metric-info">
+                                <h3>State/Districts</h3>
+                                <p class="metric-val">5 Mandis Connected</p>
+                            </div>
+                        </div>
+                        <div class="metric-card glass card-hover animate-fade-in delay-2">
+                            <div class="card-icon bg-gold"><i class="fa-solid fa-award"></i></div>
+                            <div class="metric-info">
+                                <h3>System Status</h3>
+                                <p class="metric-val">GIS & ML Online</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="dash-card glass span-2 animate-slide-up">
+                            <h2>Agricultural Intelligence Overview</h2>
+                            <p>EcoVista helps you optimize selling profits by aligning machine learning forecasts with live mandi locations. Get recommendations on where to sell, which crop to grow, and how to allocate your farmland.</p>
+                            <div class="info-badges">
+                                <span class="badge"><i class="fa-solid fa-shield-halved"></i> ML Price Regressors</span>
+                                <span class="badge"><i class="fa-solid fa-globe"></i> Leaflet GIS Map</span>
+                                <span class="badge"><i class="fa-solid fa-seedling"></i> Diversification Advice</span>
+                            </div>
+                        </div>
+                        
+                        <div class="dash-card glass animate-slide-up delay-1">
+                            <h3>Seasonal Weather Lookup</h3>
+                            <div class="weather-widget">
+                                <div class="weather-main">
+                                    <div class="weather-temp">
+                                        <i class="fa-solid fa-cloud-sun-rain animate-pulse"></i>
+                                        <span id="dash-weather-temp">--°C</span>
+                                    </div>
+                                    <div class="weather-desc">Rainfall: <span id="dash-weather-rain">-- mm</span></div>
+                                </div>
+                                <div class="weather-loc"><i class="fa-solid fa-location-dot text-gold"></i> Mumbai Regional Mandis</div>
+                                <p class="weather-tip">Calculated from historical climate cycles for accurate prediction inputs.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- PRICE PREDICTOR PANEL -->
+                <section id="predictor-panel" class="app-panel">
+                    <div class="dashboard-grid">
+                        <div class="dash-card glass animate-slide-up">
+                            <h2>Market Price Predictor</h2>
+                            <p class="section-desc">Estimate crop prices and discover the most profitable regional mandi markets.</p>
+                            
+                            <div class="predictor-form">
+                                <div class="input-grid">
+                                    <div class="form-field">
+                                        <label for="crop"><i class="fa-solid fa-seedling text-green"></i> Crop Name</label>
+                                        <select id="crop">
+                                            <option value="1">Rice</option>
+                                            <option value="2">Wheat</option>
+                                            <option value="3">Maize</option>
+                                            <option value="4">Cotton</option>
+                                            <option value="5">Sugarcane</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="month"><i class="fa-solid fa-calendar text-blue"></i> Month of Sale</label>
+                                        <select id="month">
+                                            <option value="1">January</option>
+                                            <option value="2">February</option>
+                                            <option value="3">March</option>
+                                            <option value="4">April</option>
+                                            <option value="5">May</option>
+                                            <option value="6">June</option>
+                                            <option value="7">July</option>
+                                            <option value="8">August</option>
+                                            <option value="9">September</option>
+                                            <option value="10">October</option>
+                                            <option value="11">November</option>
+                                            <option value="12">December</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="district"><i class="fa-solid fa-map-location-dot text-gold"></i> Selling Location (District)</label>
+                                        <select id="district">
+                                            <option value="1">Nagpur</option>
+                                            <option value="2">Mumbai</option>
+                                            <option value="3">Pune</option>
+                                            <option value="4">Nashik</option>
+                                            <option value="5">Thane</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-field">
+                                        <label for="quantity"><i class="fa-solid fa-weight-hanging text-green"></i> Quantity (in KG)</label>
+                                        <input type="number" id="quantity" value="100" min="1" required>
+                                    </div>
+                                    
+                                    <div class="form-field span-2">
+                                        <label for="algorithm"><i class="fa-solid fa-robot text-gold"></i> Machine Learning Algorithm</label>
+                                        <select id="algorithm">
+                                            <option value="rf">Random Forest Regressor (Highly Recommended)</option>
+                                            <option value="dt">Decision Tree Regressor</option>
+                                            <option value="lr">Linear Regression</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button id="predict-btn" class="btn-primary text-large margin-top">Predict Best Prices <i class="fa-solid fa-wand-magic-sparkles"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- Results display -->
+                        <div class="dash-card glass flex-column animate-slide-up delay-1">
+                            <h3>Prediction Outcomes</h3>
+                            <div id="predictor-placeholder" class="placeholder-content">
+                                <i class="fa-solid fa-chart-bar text-green animate-pulse"></i>
+                                <p>Fill the details and run prediction to view expected profits, recommended mandis, and GIS map layouts.</p>
+                            </div>
+
+                            <div id="predictor-results" class="results-layout hidden">
+                                <div class="result-highlight glass border-gold">
+                                    <div class="highlight-label">Expected Price at Selected Mandi</div>
+                                    <div class="highlight-val" id="res-predicted-price">₹0.00 / kg</div>
+                                    <div class="highlight-profit">Estimated Profit: <span id="res-estimated-profit" class="text-green">₹0.00</span></div>
+                                </div>
+
+                                <div class="recommendation-box glass border-green margin-top">
+                                    <h4><i class="fa-solid fa-circle-check text-green"></i> Recommended Mandi</h4>
+                                    <p class="rec-text">Sell at <strong id="rec-mandi-name" class="text-gold">Pune Mandi</strong> for a maximum price of <strong id="rec-price" class="text-green">₹0.00/kg</strong> (Est. Profit: <span id="rec-estimated-profit" class="text-green">₹0.00</span>).</p>
+                                </div>
+                                
+                                <div class="mandi-list margin-top">
+                                    <h4>Regional Price Comparison</h4>
+                                    <ul id="mandi-comparison-list">
+                                        <!-- Dynamic comparison items -->
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GIS Map section -->
+                    <div class="dashboard-grid margin-top">
+                        <div class="dash-card glass span-3 flex-column">
+                            <h3>GIS Mandi Visualizer</h3>
+                            <p class="section-desc">Interactive geographic overview showing regional mandi markets and expected price levels.</p>
+                            <div id="map" class="map-layout"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SMART ADVISOR PANEL -->
+                <section id="advisor-panel" class="app-panel">
+                    <div class="dashboard-grid">
+                        <div class="dash-card glass span-2 animate-slide-up">
+                            <h2>AI Smart Advisor</h2>
+                            <p class="section-desc">Get intelligent farming advice derived from weather data, crop valuations, and market conditions.</p>
+                            
+                            <div class="advisor-questions-grid">
+                                <div class="question-card glass card-hover" data-question="crop">
+                                    <div class="card-icon bg-green"><i class="fa-solid fa-seedling"></i></div>
+                                    <h4>Which crop should I grow?</h4>
+                                    <p>Find the highest yielding and most profitable crop for this season.</p>
+                                </div>
+                                <div class="question-card glass card-hover" data-question="time">
+                                    <div class="card-icon bg-blue"><i class="fa-solid fa-clock"></i></div>
+                                    <h4>When should I sell?</h4>
+                                    <p>Analyze monthly trends to choose the best selling window.</p>
+                                </div>
+                                <div class="question-card glass card-hover" data-question="market">
+                                    <div class="card-icon bg-gold"><i class="fa-solid fa-shop"></i></div>
+                                    <h4>Which market should I choose?</h4>
+                                    <p>Find the mandi with the lowest commission and highest selling price.</p>
+                                </div>
+                                <div class="question-card glass card-hover" data-question="store">
+                                    <div class="card-icon bg-red"><i class="fa-solid fa-warehouse"></i></div>
+                                    <h4>Should I store or sell now?</h4>
+                                    <p>Analyze future price gains against storage costs to decide.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Advisor Output -->
+                        <div class="dash-card glass flex-column animate-slide-up delay-1">
+                            <h3>Smart Recommendations</h3>
+                            <div id="advisor-placeholder" class="placeholder-content">
+                                <i class="fa-solid fa-comment-dots text-gold animate-bounce"></i>
+                                <p>Click on any question card to generate real-time AI advisory feedback.</p>
+                            </div>
+                            
+                            <div id="advisor-results" class="advisor-results-box hidden">
+                                <div class="advisor-header">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-gold"></i>
+                                    <h4 id="advisor-query-title">Query Result</h4>
+                                </div>
+                                <div class="advisor-content glass">
+                                    <p id="advisor-text">AI recommendations will render here...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- DIVERSIFICATION PLANNER PANEL -->
+                <section id="planner-panel" class="app-panel">
+                    <div class="dashboard-grid">
+                        <div class="dash-card glass animate-slide-up">
+                            <h2>Farmland Crop Diversification</h2>
+                            <p class="section-desc">Divide your land size efficiently among multiple crops to manage risks and optimize yield profits.</p>
+                            
+                            <div class="planner-form">
+                                <div class="form-field">
+                                    <label for="land-size"><i class="fa-solid fa-ruler-combined text-gold"></i> Total Land Size (in Acres)</label>
+                                    <input type="number" id="land-size" value="5" min="1" step="0.5" required>
+                                </div>
+                                <button id="plan-btn" class="btn-primary text-large margin-top">Optimize Land Allocation <i class="fa-solid fa-chart-pie"></i></button>
+                            </div>
+                        </div>
+
+                        <div class="dash-card glass flex-column animate-slide-up delay-1">
+                            <h3>Allocation Recommendation</h3>
+                            <div id="planner-placeholder" class="placeholder-content">
+                                <i class="fa-solid fa-compass-drafting text-blue animate-pulse"></i>
+                                <p>Input your land size and click optimize to receive data-driven land distribution models.</p>
+                            </div>
+                            
+                            <div id="planner-results" class="results-layout hidden">
+                                <div class="allocation-summary">
+                                    <h4>Suggested Allocation for <span id="res-land-size" class="text-gold">5</span> Acres:</h4>
+                                    <div class="allocation-items" id="allocation-details">
+                                        <!-- Dynamic allocation progress bars -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- HISTORY PANEL -->
+                <section id="history-panel" class="app-panel">
+                    <div class="dashboard-grid">
+                        <div class="dash-card glass span-3 animate-slide-up">
+                            <h2>Prediction History Log</h2>
+                            <p class="section-desc">A secure log of all price forecast evaluations you have run previously.</p>
+                            
+                            <div class="table-container">
+                                <table id="history-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Date & Time</th>
+                                            <th>Crop</th>
+                                            <th>Month</th>
+                                            <th>Quantity</th>
+                                            <th>Mandi Selected</th>
+                                            <th>Forecasted Price</th>
+                                            <th>Best Mandi</th>
+                                            <th>Est. Profit</th>
+                                            <th>Algorithm</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="history-table-body">
+                                        <!-- Dynamic history logs -->
+                                        <tr>
+                                            <td colspan="9" class="text-center">No predictions logged yet. Run a prediction to see history.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
+
+
+
+
